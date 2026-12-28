@@ -1,0 +1,45 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+
+# Dependencies
+node_modules/
+venv/
+.venv/
+__pycache__/
+
+# Python
+*.pyc
+.pytest_cache/
+.mypy_cache/
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+*.old
+
+# Build artifacts
+dist/
+build/
+coverage/
+
+
+# Local configuration
+.DS_Store
