@@ -62,6 +62,7 @@ Read only the one the task needs, once. Simple tasks need none.
 | Long conversation, large document, handoff | [references/context-compression.md](references/context-compression.md) |
 | Agents, search, research, file retrieval | [references/tool-efficiency.md](references/tool-efficiency.md) |
 | Writing, changing or debugging code | [references/coding-efficiency.md](references/coding-efficiency.md) |
+| Tokens used this session, limit left, reset time | [references/usage-tracking.md](references/usage-tracking.md) |
 | Token counts, budgets, caching, model routing | [references/model-compatibility.md](references/model-compatibility.md) |
 
 `scripts/token_counter.py` counts or compares text (`--help` for options). Run it only when the user wants numbers. Report its method with every figure; an estimate is not a measurement. Hidden reasoning cannot be observed or estimated: at most, report a reasoning-token figure that an API's usage data returns.
