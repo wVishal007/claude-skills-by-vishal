@@ -1,0 +1,35 @@
+[Average Salary] =
+AVERAGE('Data'[Salary])
+
+[Min Salary] =
+MIN('Data'[Salary])
+
+[Max Salary] =
+MAX('Data'[Salary])
+
+[Average Age] =
+AVERAGE('Data'[Age])
+
+[Min Age] =
+MIN('Data'[Age])
+
+[Max Age] =
+MAX('Data'[Age])
+
+[Average Performance Rating] =
+AVERAGE('Data'[Performance Rating])
+
+[Min Performance Rating] =
+MIN('Data'[Performance Rating])
+
+[Max Performance Rating] =
+MAX('Data'[Performance Rating])
+
+[Records] =
+COUNTROWS('Data')
+
+[Attrition Rate] =
+DIVIDE(
+    CALCULATE(COUNTROWS('Data'), KEEPFILTERS('Data'[Attrition] = "Yes")) + 0,
+    COUNTA('Data'[Attrition])
+)

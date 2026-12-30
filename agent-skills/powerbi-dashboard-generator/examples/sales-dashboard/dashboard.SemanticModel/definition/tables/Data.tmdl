@@ -1,0 +1,110 @@
+table Data
+
+	measure 'Total Revenue' = SUM('Data'[Revenue])
+		formatString: #,0.00
+
+	measure 'Min Revenue' = MIN('Data'[Revenue])
+		formatString: #,0.00
+
+	measure 'Max Revenue' = MAX('Data'[Revenue])
+		formatString: #,0.00
+
+	measure 'Total Profit' = SUM('Data'[Profit])
+		formatString: #,0.00
+
+	measure 'Min Profit' = MIN('Data'[Profit])
+		formatString: #,0.00
+
+	measure 'Max Profit' = MAX('Data'[Profit])
+		formatString: #,0.00
+
+	measure 'Total Quantity' = SUM('Data'[Quantity])
+		formatString: #,0
+
+	measure 'Min Quantity' = MIN('Data'[Quantity])
+		formatString: #,0
+
+	measure 'Max Quantity' = MAX('Data'[Quantity])
+		formatString: #,0
+
+	measure 'Records' = COUNTROWS('Data')
+		formatString: #,0
+
+	measure 'Profit Margin %' = DIVIDE(SUM('Data'[Profit]), SUM('Data'[Revenue]))
+		formatString: 0.0%
+
+	measure 'Distinct Order ID' = DISTINCTCOUNTNOBLANK('Data'[Order ID])
+		formatString: #,0
+
+	measure 'Total Revenue MoM %' =
+			VAR LastD = CALCULATE(MAX('Data'[Order Date]))
+			VAR Cur = CALCULATE([Total Revenue], DATESBETWEEN('Date'[Date], EOMONTH(LastD, -1) + 1, EOMONTH(LastD, 0)))
+			VAR Prev = CALCULATE([Total Revenue], DATESBETWEEN('Date'[Date], EOMONTH(LastD, -2) + 1, EOMONTH(LastD, -1)))
+			RETURN
+			    IF(NOT ISBLANK(Prev), DIVIDE(Cur - Prev, ABS(Prev)))
+		formatString: +0.0%;-0.0%;0.0%
+
+	measure 'Total Revenue YoY %' =
+			VAR LastD = CALCULATE(MAX('Data'[Order Date]))
+			VAR Cur = CALCULATE([Total Revenue], DATESBETWEEN('Date'[Date], DATE(YEAR(LastD), 1, 1), LastD))
+			VAR Prev = CALCULATE([Total Revenue], DATESBETWEEN('Date'[Date], DATE(YEAR(LastD) - 1, 1, 1), EDATE(LastD, -12)))
+			RETURN
+			    IF(NOT ISBLANK(Prev), DIVIDE(Cur - Prev, ABS(Prev)))
+		formatString: +0.0%;-0.0%;0.0%
+
+	measure 'Running Total Revenue' = CALCULATE([Total Revenue], DATESBETWEEN('Date'[Date], BLANK(), MAX('Date'[Date])))
+		formatString: #,0.00
+
+	measure 'Total Revenue Share %' = DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALLSELECTED()))
+		formatString: 0.0%
+
+	column 'Order ID'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Order ID
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Order Date
+
+	column 'Product ID'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Product ID
+
+	column 'Country'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Country
+
+	column 'Quantity'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Quantity
+
+	column 'Revenue'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Revenue
+
+	column 'Profit'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Profit
+
+	column 'Revenue Band'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Revenue Band
+
+	partition 'Data' = m
+		mode: import
+		source =
+				let
+				    Source = SourceData,
+				    Band0 = Table.AddColumn(Source, "Revenue Band", each if Record.Field(_, "Revenue") = null then null else Number.RoundDown(Record.Field(_, "Revenue") / 100) * 100, type number),
+				    Slim = Table.RemoveColumns(Band0, {"Product Name", "Category"})
+				in
+				    Slim

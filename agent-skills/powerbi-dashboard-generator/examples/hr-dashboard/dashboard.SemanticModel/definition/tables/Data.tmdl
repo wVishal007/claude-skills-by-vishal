@@ -1,0 +1,99 @@
+table Data
+
+	measure 'Average Salary' = AVERAGE('Data'[Salary])
+		formatString: #,0.00
+
+	measure 'Min Salary' = MIN('Data'[Salary])
+		formatString: #,0.00
+
+	measure 'Max Salary' = MAX('Data'[Salary])
+		formatString: #,0.00
+
+	measure 'Average Age' = AVERAGE('Data'[Age])
+		formatString: #,0.00
+
+	measure 'Min Age' = MIN('Data'[Age])
+		formatString: #,0.00
+
+	measure 'Max Age' = MAX('Data'[Age])
+		formatString: #,0.00
+
+	measure 'Average Performance Rating' = AVERAGE('Data'[Performance Rating])
+		formatString: #,0.00
+
+	measure 'Min Performance Rating' = MIN('Data'[Performance Rating])
+		formatString: #,0.00
+
+	measure 'Max Performance Rating' = MAX('Data'[Performance Rating])
+		formatString: #,0.00
+
+	measure 'Records' = COUNTROWS('Data')
+		formatString: #,0
+
+	measure 'Attrition Rate' =
+			DIVIDE(
+			    CALCULATE(COUNTROWS('Data'), KEEPFILTERS('Data'[Attrition] = "Yes")) + 0,
+			    COUNTA('Data'[Attrition])
+			)
+		formatString: 0.0%
+
+	column 'Employee ID'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Employee ID
+
+	column 'Hire Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Hire Date
+
+	column 'Department'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Department
+
+	column 'Gender'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Gender
+
+	column 'Age'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Age
+
+	column 'Salary'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Salary
+
+	column 'Performance Rating'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Performance Rating
+
+	column 'Attrition'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Attrition
+
+	column 'Age Band'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Age Band
+
+	column 'Salary Band'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Salary Band
+
+	partition 'Data' = m
+		mode: import
+		source =
+				let
+				    Source = SourceData,
+				    Band0 = Table.AddColumn(Source, "Age Band", each if Record.Field(_, "Age") = null then null else Number.RoundDown(Record.Field(_, "Age") / 5) * 5, type number),
+				    Band1 = Table.AddColumn(Band0, "Salary Band", each if Record.Field(_, "Salary") = null then null else Number.RoundDown(Record.Field(_, "Salary") / 20000) * 20000, type number)
+				in
+				    Band1

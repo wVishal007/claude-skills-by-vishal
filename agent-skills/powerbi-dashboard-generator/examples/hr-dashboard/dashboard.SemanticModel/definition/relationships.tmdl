@@ -1,0 +1,3 @@
+relationship 37524a75-fcc1-5755-a118-9b7e09f62ce9
+	fromColumn: 'Data'.'Hire Date'
+	toColumn: 'Date'.'Date'

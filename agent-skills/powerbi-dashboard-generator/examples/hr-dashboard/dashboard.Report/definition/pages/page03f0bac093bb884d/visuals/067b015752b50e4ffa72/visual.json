@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "067b015752b50e4ffa72",
+  "position": {
+    "x": 646.0,
+    "y": 428.0,
+    "z": 700,
+    "width": 618.0,
+    "height": 276.0,
+    "tabOrder": 700
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data"
+                    }
+                  },
+                  "Property": "Department"
+                }
+              },
+              "queryRef": "Data.Department",
+              "nativeQueryRef": "Department"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data"
+                    }
+                  },
+                  "Property": "Average Age"
+                }
+              },
+              "queryRef": "Data.Average Age",
+              "nativeQueryRef": "Average Age"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data"
+                    }
+                  },
+                  "Property": "Average Salary"
+                }
+              },
+              "queryRef": "Data.Average Salary",
+              "nativeQueryRef": "Average Salary"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Average Salary vs Average Age by Department'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

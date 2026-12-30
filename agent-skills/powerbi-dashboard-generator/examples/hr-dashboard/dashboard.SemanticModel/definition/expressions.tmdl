@@ -1,0 +1,19 @@
+expression DataFolder = "C:\PowerBI\hr\powerbi-dashboard\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression SourceData =
+		let
+		    Raw = Csv.Document(File.Contents(DataFolder & "\cleaned_data.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars = true]),
+		    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+		    Typed = Table.TransformColumnTypes(Nulls, {
+		        {"Employee ID", Int64.Type},
+		        {"Hire Date", type date},
+		        {"Department", type text},
+		        {"Gender", type text},
+		        {"Age", Int64.Type},
+		        {"Salary", Int64.Type},
+		        {"Performance Rating", Int64.Type},
+		        {"Attrition", type text}
+		    }, "en-US")
+		in
+		    Typed

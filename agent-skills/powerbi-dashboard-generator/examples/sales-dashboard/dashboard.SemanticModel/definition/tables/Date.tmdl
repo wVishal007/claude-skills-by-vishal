@@ -1,0 +1,34 @@
+table Date
+	dataCategory: Time
+
+	column 'Date'
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Year'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: Month Start
+
+	partition 'Date' = m
+		mode: import
+		source =
+				let
+				    Values = List.RemoveNulls(Table.Column(SourceData, "Order Date")),
+				    First = #date(Date.Year(List.Min(Values)), 1, 1),
+				    Last = #date(Date.Year(List.Max(Values)), 12, 31),
+				    Days = List.Dates(First, Duration.Days(Last - First) + 1, #duration(1, 0, 0, 0)),
+				    Base = Table.TransformColumnTypes(Table.FromList(Days, Splitter.SplitByNothing(), {"Date"}), {{"Date", type date}}),
+				    Year = Table.AddColumn(Base, "Year", each Date.Year([Date]), Int64.Type),
+				    MonthStart = Table.AddColumn(Year, "Month Start", each Date.StartOfMonth([Date]), type date)
+				in
+				    MonthStart

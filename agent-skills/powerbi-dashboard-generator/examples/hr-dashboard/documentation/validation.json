@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "errors": [],
+  "warnings": [
+    "DataFolder 'C:\\PowerBI\\hr\\powerbi-dashboard\\data' is not reachable from this machine; set the parameter in Power BI Desktop."
+  ],
+  "checks": {
+    "json": "all parse",
+    "schemas": "43 files checked against vendored Microsoft schemas",
+    "tmdl_dax": "static lint: 2 tables, 11 measures (not a real TMDL/DAX parser)",
+    "report_references": "54 field references resolved",
+    "data": "400 cleaned records, 8 columns",
+    "html": "assets present, JS syntax OK (no browser test)",
+    "power_bi_desktop": "NOT TESTED"
+  }
+}

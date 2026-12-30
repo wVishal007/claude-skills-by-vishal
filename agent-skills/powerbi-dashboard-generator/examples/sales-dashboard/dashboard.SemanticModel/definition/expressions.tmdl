@@ -1,0 +1,20 @@
+expression DataFolder = "C:\PowerBI\sales\powerbi-dashboard\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression SourceData =
+		let
+		    Raw = Csv.Document(File.Contents(DataFolder & "\cleaned_data.csv"), [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars = true]),
+		    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+		    Typed = Table.TransformColumnTypes(Nulls, {
+		        {"Order ID", type text},
+		        {"Order Date", type date},
+		        {"Product ID", type text},
+		        {"Product Name", type text},
+		        {"Category", type text},
+		        {"Country", type text},
+		        {"Quantity", Int64.Type},
+		        {"Revenue", type number},
+		        {"Profit", type number}
+		    }, "en-US")
+		in
+		    Typed

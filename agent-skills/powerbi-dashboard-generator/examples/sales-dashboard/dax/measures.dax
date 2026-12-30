@@ -1,0 +1,55 @@
+[Total Revenue] =
+SUM('Data'[Revenue])
+
+[Min Revenue] =
+MIN('Data'[Revenue])
+
+[Max Revenue] =
+MAX('Data'[Revenue])
+
+[Total Profit] =
+SUM('Data'[Profit])
+
+[Min Profit] =
+MIN('Data'[Profit])
+
+[Max Profit] =
+MAX('Data'[Profit])
+
+[Total Quantity] =
+SUM('Data'[Quantity])
+
+[Min Quantity] =
+MIN('Data'[Quantity])
+
+[Max Quantity] =
+MAX('Data'[Quantity])
+
+[Records] =
+COUNTROWS('Data')
+
+[Profit Margin %] =
+DIVIDE(SUM('Data'[Profit]), SUM('Data'[Revenue]))
+
+[Distinct Order ID] =
+DISTINCTCOUNTNOBLANK('Data'[Order ID])
+
+[Total Revenue MoM %] =
+VAR LastD = CALCULATE(MAX('Data'[Order Date]))
+VAR Cur = CALCULATE([Total Revenue], DATESBETWEEN('Date'[Date], EOMONTH(LastD, -1) + 1, EOMONTH(LastD, 0)))
+VAR Prev = CALCULATE([Total Revenue], DATESBETWEEN('Date'[Date], EOMONTH(LastD, -2) + 1, EOMONTH(LastD, -1)))
+RETURN
+    IF(NOT ISBLANK(Prev), DIVIDE(Cur - Prev, ABS(Prev)))
+
+[Total Revenue YoY %] =
+VAR LastD = CALCULATE(MAX('Data'[Order Date]))
+VAR Cur = CALCULATE([Total Revenue], DATESBETWEEN('Date'[Date], DATE(YEAR(LastD), 1, 1), LastD))
+VAR Prev = CALCULATE([Total Revenue], DATESBETWEEN('Date'[Date], DATE(YEAR(LastD) - 1, 1, 1), EDATE(LastD, -12)))
+RETURN
+    IF(NOT ISBLANK(Prev), DIVIDE(Cur - Prev, ABS(Prev)))
+
+[Running Total Revenue] =
+CALCULATE([Total Revenue], DATESBETWEEN('Date'[Date], BLANK(), MAX('Date'[Date])))
+
+[Total Revenue Share %] =
+DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALLSELECTED()))

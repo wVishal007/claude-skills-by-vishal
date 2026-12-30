@@ -1,0 +1,7 @@
+relationship 1381d437-c0c3-538c-bd40-d33008449ac6
+	fromColumn: 'Data'.'Product ID'
+	toColumn: 'Dim Product'.'Product ID'
+
+relationship 33e214eb-377b-5055-9dc6-3c2c194724c3
+	fromColumn: 'Data'.'Order Date'
+	toColumn: 'Date'.'Date'

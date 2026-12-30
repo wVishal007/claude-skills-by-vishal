@@ -1,0 +1,37 @@
+PASS sales: static validation
+PASS sales: zip integrity
+PASS sales: no rows removed
+PASS sales: preview has no JS errors or network requests
+PASS sales: no horizontal overflow at 390px
+PASS sales: preview KPIs equal pandas
+PASS sales: slicer-filtered KPIs equal pandas
+PASS sales: MoM equals pandas
+PASS hr: static validation
+PASS hr: zip integrity
+PASS hr: no rows removed
+PASS hr: preview has no JS errors or network requests
+PASS hr: no horizontal overflow at 390px
+PASS hr: preview KPIs equal pandas
+PASS hr: slicer-filtered KPIs equal pandas
+PASS survey: static validation
+PASS survey: zip integrity
+PASS survey: no rows removed
+PASS survey: preview has no JS errors or network requests
+PASS survey: no horizontal overflow at 390px
+PASS survey: preview KPIs equal pandas
+PASS survey: slicer-filtered KPIs equal pandas
+PASS rejects empty file
+PASS rejects header only
+PASS rejects binary
+PASS rejects xlsx
+PASS rejects extra fields
+PASS rejects unclosed quote
+PASS edge: cp1252_semicolon
+PASS edge: duplicate_headers
+PASS edge: leading_zeros
+PASS edge: invalid_dates
+PASS edge: mixed_types
+PASS edge: quotes_unicode_html
+PASS edge: large_150k
+
+35 passed, 0 failed. Screenshots were saved to a temporary folder. Power BI Desktop: NOT TESTED.
